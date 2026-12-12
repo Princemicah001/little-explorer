@@ -1,0 +1,10 @@
+{
+  "name": "Little Explorers — Play & Learn",
+  "short_name": "Little Explorers",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#fff8ed",
+  "orientation": "portrait",
+  "description": "A playful learning garden for preschool children ages 2–5."
+}
