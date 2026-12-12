@@ -1,46 +1,136 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff8ed"><title>Little Explorers — Play & Learn</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff5d9">
+  <meta name="description" content="A happy little playground full of playful learning games for children aged 3 to 5.">
+  <title>Little Explorers — Let's Play!</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="app-shell">
-  <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">✿</div><div><b>little explorers</b><small>play • learn • grow</small></div></div>
-    <div class="side-label">YOUR PLAYGROUND</div>
-    <button class="nav active" data-page="home"><span>🏡</span> Home</button>
-    <button class="nav" data-page="activities"><span>🧩</span> All activities</button>
-    <button class="nav" data-page="puzzles"><span>🧠</span> Puzzle world</button>
-    <button class="nav" data-page="creative"><span>🎨</span> Creative corner</button>
-    <button class="nav" data-page="progress"><span>⭐</span> My progress</button>
-    <div class="side-bottom"><div class="grownup">👨‍👩‍👧 <span><b>Grown-ups</b><small>Parent corner</small></span><button id="parentBtn" aria-label="Open parent corner">›</button></div><p>Made for curious little minds 💛</p></div>
-  </aside>
-  <main class="main">
-    <header class="topbar"><button class="mobile-brand" data-page="home">✿ little explorers</button><div class="crumb" id="crumb">A happy place to play and learn</div><div class="top-actions"><span class="streak">⭐ <b id="starCount">0</b> stars</span><button class="sound" id="soundBtn" title="Toggle sounds">🔊</button></div></header>
-    <section id="homePage" class="page show">
-      <div class="hero"><div class="hero-copy"><div class="eyebrow">HELLO, LITTLE EXPLORER! ✨</div><h1>Big fun for<br><em>little minds.</em></h1><p>Come play, discover and learn something wonderful today.</p><button class="primary" id="startPlay">Let's play <span>→</span></button><div class="hero-dots"><i></i><i></i><i></i></div></div>
-        <div class="hero-art"><div class="sun"></div><div class="hero-cloud c1"></div><div class="hero-cloud c2"></div><img src="assets/characters/character_robot_cheer0.png" alt="Friendly robot explorer" onerror="this.style.display='none'"><div class="float-bubble">Hooray! 🎉</div><div class="grass"></div></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-view="home" aria-label="Little Explorers home">
+        <span class="brand-flower">✿</span>
+        <span><strong>little explorers</strong><small>play • learn • grow</small></span>
+      </button>
+      <div class="top-actions">
+        <div class="star-pill" aria-live="polite"><span>⭐</span><b id="starCount">0</b></div>
+        <button class="round-icon" id="voiceBtn" aria-label="Read instructions aloud" title="Read to me">🗣️</button>
+        <button class="round-icon" id="soundBtn" aria-label="Turn sound off" title="Sound on">🔊</button>
       </div>
-      <div class="section-head"><div><span class="eyebrow">A LITTLE BIT OF EVERYTHING</span><h2>Where shall we go?</h2></div><button class="text-btn" data-page="activities">See all activities →</button></div>
-      <div class="category-grid">
-        <button class="category c-peach" data-page="activities" data-filter="Matching"><span class="cat-emoji">🐻</span><b>Match & find</b><small>Spot the pairs</small><span class="cat-arrow">↗</span></button>
-        <button class="category c-blue" data-page="puzzles"><span class="cat-emoji">🧩</span><b>Puzzle world</b><small>Think and solve</small><span class="cat-arrow">↗</span></button>
-        <button class="category c-green" data-page="activities" data-filter="Counting"><span class="cat-emoji">🔢</span><b>Count & sort</b><small>Numbers are fun</small><span class="cat-arrow">↗</span></button>
-        <button class="category c-purple" data-page="creative"><span class="cat-emoji">🎨</span><b>Make & create</b><small>Let imagination grow</small><span class="cat-arrow">↗</span></button>
-      </div>
-      <div class="section-head"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Little adventures</h2></div><span class="tiny-note">Made for ages 2–5</span></div><div class="featured-grid" id="featured"></div>
-      <div class="tip"><span>💡</span><div><b>A little tip for grown-ups</b><p>Play together, celebrate trying, and let little explorers go at their own pace.</p></div></div>
-    </section>
-    <section id="activitiesPage" class="page"><div class="page-intro"><span class="eyebrow">READY, SET, PLAY!</span><h1>Activity garden 🌼</h1><p>Choose an adventure. Every little try is a big achievement.</p></div><div class="filters" id="filters"></div><div class="activity-grid" id="activityGrid"></div></section>
-    <section id="puzzlesPage" class="page"><div class="page-intro"><span class="eyebrow">THINK • TRY • DISCOVER</span><h1>Puzzle world 🧩</h1><p>Little challenges for growing brains.</p></div><div class="activity-grid" id="puzzleGrid"></div></section>
-    <section id="creativePage" class="page"><div class="page-intro"><span class="eyebrow">MAKE SOMETHING WONDERFUL</span><h1>Creative corner 🎨</h1><p>Draw, trace, imagine and make it your own.</p></div><div class="creative-panel"><div class="creative-intro"><div class="big-emoji">🖍️</div><h2>My doodle garden</h2><p>Make a picture with your fingers. There is no wrong way to create!</p><div class="palette" id="palette"></div><div class="draw-tools"><button id="clearCanvas" class="soft-btn">Clear page</button><button id="saveDrawing" class="primary small">Save my art</button></div></div><canvas id="drawCanvas" width="800" height="520" aria-label="Drawing canvas"></canvas></div><div class="section-head"><div><span class="eyebrow">MORE CREATIVE FUN</span><h2>Try these too</h2></div></div><div class="activity-grid" id="creativeGrid"></div></section>
-    <section id="progressPage" class="page"><div class="page-intro"><span class="eyebrow">LOOK HOW FAR YOU'VE COME</span><h1>My little wins ⭐</h1><p>Every activity is a reason to feel proud.</p></div><div class="progress-cards"><div class="stat-card peach"><span>⭐</span><b id="pStars">0</b><small>Stars collected</small></div><div class="stat-card blue"><span>🎯</span><b id="pDone">0</b><small>Activities finished</small></div><div class="stat-card green"><span>🌈</span><b id="pPercent">0%</b><small>Garden explored</small></div></div><div class="progress-box"><h2>My adventure map</h2><div class="progress-track"><div id="progressFill"></div></div><p id="progressMessage">Your adventure is just beginning!</p><div id="recentList" class="recent-list"></div></div></section>
-    <section id="parentPage" class="page"><div class="page-intro"><span class="eyebrow">A SPACE FOR GROWN-UPS</span><h1>Parent corner 💛</h1><p>Simple tools to make playtime work for your family.</p></div><div class="parent-card"><h2>Play settings</h2><label>Age group <select id="ageSetting"><option value="2-3">2–3 years</option><option value="3-4" selected>3–4 years</option><option value="4-5">4–5 years</option></select></label><label class="toggle-row">Sound effects <input type="checkbox" id="soundSetting" checked></label><button class="soft-btn" id="resetProgress">Reset saved progress</button><p class="parent-note">Progress is stored on this device only. Little Explorers does not ask children for personal information, use advertising or include public chat.</p></div><div class="parent-card"><h2>Playful learning guide</h2><p><b>2–3 years:</b> explore simple pictures, colors, shapes and two-choice matching.</p><p><b>3–4 years:</b> try counting, patterns, sorting and simple memory games.</p><p><b>4–5 years:</b> try sequencing, bigger puzzles and more challenging visual clues.</p></div></section>
-  </main>
-</div>
-<div id="gameOverlay" class="overlay" aria-hidden="true"><div class="game-modal"><header class="game-header"><button id="closeGame" class="round-btn" aria-label="Close activity">✕</button><div class="game-title"><small id="gameCategory">LITTLE ADVENTURE</small><b id="gameName">Find a friend</b></div><div class="game-stars">⭐ <b id="gameScore">0</b></div></header><div class="game-progress"><div id="gameProgressFill"></div></div><div class="game-content" id="gameContent"></div><div class="game-footer"><span id="gameHint">You can do it!</span><button id="nextRound" class="primary small" disabled>Next <span>→</span></button></div></div></div>
-<div class="toast" id="toast"></div>
-<script src="app.js"></script><script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
-</body></html>
+    </header>
+
+    <main>
+      <section id="homeView" class="view active">
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <span class="mini-label">HELLO, LITTLE FRIEND! 👋</span>
+            <h1>Ready for a<br><span>happy adventure?</span></h1>
+            <p>Tap, play, learn and have lots of fun!</p>
+            <button class="big-play" id="surprisePlay"><span class="play-symbol">▶</span><span>LET'S PLAY!</span><span class="button-sparkle">✨</span></button>
+            <span class="tiny-prompt">A grown-up can play along too 💛</span>
+          </div>
+          <div class="mascot-scene" aria-hidden="true">
+            <div class="sun-face">☀️</div><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
+            <div class="rainbow">🌈</div>
+            <div class="mascot"><div class="antenna"></div><div class="robot-face"><i></i><i></i><b></b></div><div class="robot-body">💛</div></div>
+            <span class="scene-star star-a">⭐</span><span class="scene-star star-b">✨</span><span class="scene-grass"></span>
+            <div class="speech-bubble">Yay! <span>🎉</span></div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="mini-label">PICK YOUR FUN</span><h2>What shall we play?</h2></div><span class="heading-doodle">🌼</span></div>
+        <div class="quick-grid">
+          <button class="quick-card peach" data-category="Matching"><span class="quick-art">🐻</span><b>Match things</b><small>Find the same!</small></button>
+          <button class="quick-card blue" data-category="Counting"><span class="quick-art">🔢</span><b>Count with me</b><small>1, 2, 3… hooray!</small></button>
+          <button class="quick-card green" data-category="Pattern"><span class="quick-art">🌈</span><b>Colors & shapes</b><small>Spot what comes next</small></button>
+          <button class="quick-card purple" data-category="Puzzle"><span class="quick-art">🧩</span><b>Think & play</b><small>Little brain games</small></button>
+        </div>
+
+        <div class="section-heading game-heading"><div><span class="mini-label">LITTLE PICKS</span><h2>Choose a game</h2></div><button class="see-all" data-view="games">See all <span>→</span></button></div>
+        <div class="featured-grid" id="featuredGames"></div>
+      </section>
+
+      <section id="gamesView" class="view">
+        <div class="page-title"><span class="mini-label">PICK A PICTURE TO PLAY</span><h1>Game garden 🌻</h1><p>Choose a game and let's have fun!</p></div>
+        <div class="category-pills" id="categoryPills">
+          <button class="filter-pill active" data-filter="All">🌟 All</button>
+          <button class="filter-pill" data-filter="Matching">🐻 Match</button>
+          <button class="filter-pill" data-filter="Counting">🔢 Count</button>
+          <button class="filter-pill" data-filter="Pattern">🌈 Colors</button>
+          <button class="filter-pill" data-filter="Puzzle">🧩 Think</button>
+        </div>
+        <div class="game-grid" id="allGames"></div>
+      </section>
+
+      <section id="artView" class="view">
+        <div class="page-title"><span class="mini-label">MAKE A MASTERPIECE</span><h1>My art garden 🎨</h1><p>Draw with your finger. Every picture is special!</p></div>
+        <div class="art-card">
+          <div class="art-tools">
+            <div><b>Pick a color</b><small>What color shall we use?</small></div>
+            <div class="color-palette" id="palette" aria-label="Drawing colors"></div>
+            <div class="art-actions"><button class="soft-button" id="clearCanvas">🧽 Start again</button><button class="happy-button" id="saveDrawing">💾 Save my art</button></div>
+          </div>
+          <div class="canvas-wrap"><canvas id="drawCanvas" width="900" height="560" aria-label="Draw a picture with your finger"></canvas><span class="canvas-hint" id="canvasHint">Draw something lovely! ✨</span></div>
+        </div>
+        <div class="art-idea"><span>💡</span><div><b>What can you draw?</b><p>A happy sun, a funny monster, or anything you imagine!</p></div></div>
+      </section>
+
+      <section id="starsView" class="view">
+        <div class="page-title"><span class="mini-label">LOOK AT YOU GO!</span><h1>My shiny stars ⭐</h1><p>You are a brilliant little explorer!</p></div>
+        <div class="star-showcase"><div class="big-star">⭐</div><div><strong id="bigStarCount">0</strong><b>super stars</b><small>Every try makes you shine!</small></div><div class="star-confetti">✨ 🌈 ✨</div></div>
+        <div class="proud-card"><span>🏆</span><div><b>My adventures</b><p id="completedMessage">Your first adventure is waiting. Let's play!</p></div></div>
+        <div class="section-heading"><div><span class="mini-label">THINGS I'VE TRIED</span><h2>My little wins</h2></div></div>
+        <div class="completed-list" id="completedList"><span class="empty-wins">Play a game to put your stars here! 🌟</span></div>
+      </section>
+    </main>
+
+    <nav class="kid-nav" aria-label="Main menu">
+      <button class="nav-item active" data-view="home"><span>🏡</span><b>Home</b></button>
+      <button class="nav-item" data-view="games"><span>🎮</span><b>Games</b></button>
+      <button class="nav-item" data-view="art"><span>🖍️</span><b>Art</b></button>
+      <button class="nav-item" data-view="stars"><span>⭐</span><b>Stars</b></button>
+    </nav>
+    <button class="grownup-link" id="parentBtn">⚙️ Grown-ups</button>
+  </div>
+
+  <section class="game-screen" id="gameScreen" aria-hidden="true">
+    <div class="game-topline">
+      <button class="back-button" id="closeGame" aria-label="Go back">← <span>Back</span></button>
+      <div class="round-dots" id="roundDots"><i class="filled"></i><i></i><i></i></div>
+      <button class="listen-game" id="gameListen" aria-label="Read this game instruction">🔊 Listen</button>
+      <div class="game-star-mini">⭐ <b id="roundStars">0</b></div>
+    </div>
+    <div class="game-stage" id="gameStage"></div>
+    <div class="game-bottom" id="gameBottom"><span id="gameCheer">You can do it! 💛</span><button class="next-button" id="nextRound" disabled>Next! <span>→</span></button></div>
+  </section>
+
+  <section class="simple-modal" id="parentGate" aria-hidden="true">
+    <div class="modal-card parent-gate-card">
+      <button class="modal-close" data-close="parentGate" aria-label="Close">×</button>
+      <div class="modal-emoji">🧑‍🚀</div><span class="mini-label">GROWN-UPS ONLY</span><h2>One little grown-up check</h2>
+      <p>What is <b>3 + 2</b>?</p>
+      <div class="gate-choices"><button data-gate="4">4</button><button data-gate="5">5</button><button data-gate="6">6</button></div>
+      <p class="gate-message" id="gateMessage">This keeps little hands in the play garden.</p>
+    </div>
+  </section>
+
+  <section class="simple-modal" id="parentPanel" aria-hidden="true">
+    <div class="modal-card parent-panel-card">
+      <button class="modal-close" data-close="parentPanel" aria-label="Close">×</button>
+      <div class="modal-emoji">💛</div><span class="mini-label">A LITTLE SPACE FOR YOU</span><h2>Grown-up settings</h2>
+      <label class="setting-row"><span><b>Read instructions aloud</b><small>Helps little non-readers play</small></span><input type="checkbox" id="readSetting" checked></label>
+      <label class="setting-row"><span><b>Sound effects</b><small>Happy little game sounds</small></span><input type="checkbox" id="soundSetting" checked></label>
+      <label class="setting-row"><span><b>Age group</b><small>Adjust game difficulty</small></span><select id="ageSetting"><option value="3">3 years</option><option value="4" selected>4 years</option><option value="5">5 years</option></select></label>
+      <button class="soft-button full-button" id="resetProgress">↻ Reset stars and progress</button>
+      <p class="privacy-note">Progress stays on this device. No ads, public chat or child accounts.</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
